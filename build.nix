@@ -3,7 +3,7 @@ buildGoLatestModule {
   src = ./.;
 
   name = "confess";
-  vendorHash = "sha256-PSThEJhrZ8DTxZu6+C+SBLZHUaOxKsZrGc05pgtTG5Y=";
+  vendorHash = "sha256-Vq0+S9xpPXasWpGI/f1+/CcrRJFR68BCocYTmQi8G9M=";
 
   ldflags = [
     "-s"

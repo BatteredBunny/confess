@@ -98,7 +98,22 @@ in
       serviceConfig = {
         User = cfg.user;
         Group = cfg.group;
-        ProtectSystem = "full";
+        ProtectSystem = "strict";
+        ReadWritePaths = [ cfg.dataDir ];
+        NoNewPrivileges = true;
+        PrivateTmp = true;
+        CapabilityBoundingSet = [ "" ];
+        RestrictAddressFamilies = [
+          "AF_INET"
+          "AF_INET6"
+          "AF_UNIX"
+        ];
+        SystemCallFilter = [
+          "@system-service"
+          "~@privileged"
+        ];
+        SystemCallErrorNumber = "EPERM";
+        RemoveIPC = true;
         ProtectHome = "yes";
         DeviceAllow = [ "" ];
         LockPersonality = true;
@@ -116,7 +131,6 @@ in
         RestrictSUIDSGID = true;
         SystemCallArchitectures = "native";
         PrivateUsers = true;
-        StateDirectory = cfg.dataDir;
         ExecStart = "${lib.getExe cfg.package} ${lib.concatStringsSep " " flags}";
         EnvironmentFile = cfg.environmentFile;
         Restart = "always";
